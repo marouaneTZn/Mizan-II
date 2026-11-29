@@ -93,7 +93,7 @@ export async function getMetalPrice(currency = "MAD") {
 const BASE_URL = 'https://jsonplaceholder.typicode.com'
 const TIMEOUT_MS = 8000
 
-async function request(path){
+export async function request(path, options = {}){
    const controller = new AbortController()
    const signal = controller.signal
    const timeoutId = setTimeout(() => {
@@ -110,7 +110,11 @@ async function request(path){
             }
         }
 
-        const response = await fetch(BASE_URL + path, {signal})
+        const response = await fetch(BASE_URL + path, {
+            ...options,
+            headers: { 'Content-Type': 'application/json', ...options.headers },
+            signal
+        })        
         //had l function cheft biha wach response ok
         if(!response.ok){
             throw { 
@@ -159,4 +163,5 @@ async function request(path){
         clearTimeout(timeoutId)
     }
 }
-console.log(await request('/posts/2'));
+console.log(await request('/posts/2'))
+console.log(await request('/posts/2', { method: 'DELETE' }))
